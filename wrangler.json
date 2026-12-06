@@ -1,0 +1,22 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "ziwei-doushu",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-12-05",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// Self-reference service binding used by OpenNext (cache revalidation).
+			// The service name must match the worker name.
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "ziwei-doushu"
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
+}
